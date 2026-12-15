@@ -67,6 +67,26 @@ void MatrixPseudoInverse3x3(float* matrixA, float* result) {
     // Implementation for 3x3 pseudo-inverse
 }
 
+void MatrixInverse3x3(float* matrixA, float* result) {
+    // 3x3 反矩陣: Inv = (1/det) * Adj
+    float det;
+    MatrixDet3x3(matrixA, &det);
+
+    if (det == 0) {
+        // 奇異矩陣，無反矩陣
+        printf("Error: matrix is singular (det=0), no inverse.\n");
+        for (int i = 0; i < 9; i++) result[i] = 0;
+        return;
+    }
+
+    float adj[9];
+    MatrixAdjoint3x3(matrixA, adj);
+
+    for (int i = 0; i < 9; i++) {
+        result[i] = adj[i] / det;
+    }
+}
+
 int main(void) {
     // 測試 Det(2x2)
     float mat2x2[4] = {3, 8, 4, 6};
@@ -90,6 +110,36 @@ int main(void) {
     for (int r = 0; r < 3; r++) {
         for (int c = 0; c < 3; c++) {
             printf("%.1f\t", adj[r * 3 + c]);
+        }
+        printf("\n");
+    }
+
+    // 測試 Inv(3x3)
+    float inv[9];
+    MatrixInverse3x3(mat3x3, inv);
+    printf("Inv(3x3) =\n");
+    for (int r = 0; r < 3; r++) {
+        for (int c = 0; c < 3; c++) {
+            printf("%.4f\t", inv[r * 3 + c]);
+        }
+        printf("\n");
+    }
+
+    // 驗證: A * Inv = I
+    float check[9];
+    // 手動計算 3x3 乘法
+    for (int r = 0; r < 3; r++) {
+        for (int c = 0; c < 3; c++) {
+            check[r * 3 + c] = 0;
+            for (int k = 0; k < 3; k++) {
+                check[r * 3 + c] += mat3x3[r * 3 + k] * inv[k * 3 + c];
+            }
+        }
+    }
+    printf("A * A^(-1) =\n");
+    for (int r = 0; r < 3; r++) {
+        for (int c = 0; c < 3; c++) {
+            printf("%.4f\t", check[r * 3 + c]);
         }
         printf("\n");
     }
