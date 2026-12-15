@@ -39,6 +39,22 @@ C 語言矩陣運算練習專案。本文件同時是**給完全沒用過 Git / 
 
 ---
 
+## Branch 流程圖（老師指定）
+
+![Branch 流程圖](docs/branches_demo.png)
+
+圖怎麼看：
+
+- **中間那條水平粗線是 `main`**；上、下每一列就是一個分支，從 `main` 切出去、做完再合併回 `main`。
+- **最上面一條鏈**：`Det(2x2)` → `Det(3x3)` → `Adj(3x3)` → `Inv(3x3)` 前後相依，
+  在同一個 `feat/MatrixInverse3x3` 分支上依序完成（4 個 commit），整條做完再合併回 `main`。
+- **Addition / Transpose / Elementwise Mult / Matrix Mult**：各自是**獨立分支**，
+  各自完成、各自合併回 `main`，互不干擾。
+- **PInv(3x3)**：依賴 `Inv(3x3)` 的成果，要等 `Inv(3x3)` 合併回 `main` 之後才開工
+  （所以目前**還不建立**這個分支，之後再建）。
+
+---
+
 ## 給組員的協作小提醒
 
 ### 整條線共用一個分支：Det(2x2) → Inv(3x3)
