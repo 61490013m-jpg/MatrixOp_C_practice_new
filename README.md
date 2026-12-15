@@ -28,11 +28,11 @@ C 語言矩陣運算練習專案。本文件同時是**給完全沒用過 Git / 
 | 分支名稱 | 任務 | 負責人 |
 |---|---|---|
 | `main` | 主線（**不直接修改**） | — |
-| `feat/MatrixInverse3x3` | 3x3 矩陣聯立線性方程組 | （填入組員） |
-| `feat/MatrixAddition` | 矩陣加法 | （填入組員） |
-| `feat/MatrixTranspose` | 矩陣轉置 | （填入組員） |
-| `feat/ElementwiseMultiplication` | 矩陣元素相乘（逐元素相乘） | （填入組員） |
-| `feat/MatrixMultiplication` | 矩陣乘法 | （填入組員） |
+| `feat/MatrixInverse3x3` | 3x3 矩陣聯立線性方程組 | （yo） |
+| `feat/MatrixAddition` | 矩陣加法 | （yo） |
+| `feat/MatrixTranspose` | 矩陣轉置 | （sam） |
+| `feat/ElementwiseMultiplication` | 矩陣元素相乘（逐元素相乘） | （sam） |
+| `feat/MatrixMultiplication` | 矩陣乘法 | （sam） |
 
 **每位組員領一個分支，各做各的，不要搶別人在做的功能。**
 確定負責人後，請把表格補完整。
