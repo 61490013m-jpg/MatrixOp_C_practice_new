@@ -1,0 +1,10 @@
+# 本地工具／編輯器設定（不提交）
+opencode.jsonc
+
+# macOS 系統檔
+.DS_Store
+
+# C 編譯產物
+*.o
+*.out
+a.out
