@@ -34,6 +34,7 @@ void MatrixElementWiseMultiplication(const float* matrixA, const float* matrixB,
 void MatrixDet2x2(float* matrixA, float* result);
 void MatrixDet3x3(float* matrixA, float* result);
 void MatrixAdjoint3x3(float* matrixA, float* result);
+void MatrixInverse3x3(float* matrixA, float* result);
 void MatrixPseudoInverse3x3(float* matrixA, float* result);
 
 #endif // MATRIXOP_H
