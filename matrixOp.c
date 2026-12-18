@@ -1,8 +1,17 @@
 #include <stdio.h>
 #include "matrixOp.h"
 
-void MatrixTranspose(float* matrixA, float* matrixB) {
-    // Implementation for matrix transpose
+/**
+ * 矩陣轉置
+ * B[i][j] = A[j][i]
+ */
+void MatrixTranspose(const float* matrixA, float* matrixB, int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            // 轉置：輸出矩陣的 [j][i] = 輸入矩陣的 [i][j]
+            matrixB[j * rows + i] = matrixA[i * cols + j];
+        }
+    }
 }
 
 void MatrixAddition(float* matrixA, float* matrixB, float* result, int rows, int cols) {
