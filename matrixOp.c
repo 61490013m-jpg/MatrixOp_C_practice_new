@@ -5,8 +5,10 @@ void MatrixTranspose(float* matrixA, float* matrixB) {
     // Implementation for matrix transpose
 }
 
-void MatrixAddition(float* matrixA, float* matrixB, float* result) {
-    // Implementation for matrix addition
+void MatrixAddition(float* matrixA, float* matrixB, float* result, int rows, int cols) {
+    for (int i = 0; i < rows * cols; i++) {
+        result[i] = matrixA[i] + matrixB[i];
+    }
 }
 
 void MatrixMultiplication(float* matrixA, float* matrixB, float* result) {
@@ -31,4 +33,23 @@ void MatrixAdjoint3x3(float* matrixA, float* result) {
 
 void MatrixPseudoInverse3x3(float* matrixA, float* result) {
     // Implementation for 3x3 pseudo-inverse
+}
+
+int main(void) {
+    // 測試矩陣加法 (3x3)
+    float A[9] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    float B[9] = {9, 8, 7, 6, 5, 4, 3, 2, 1};
+    float result[9];
+
+    MatrixAddition(A, B, result, 3, 3);
+
+    printf("Matrix A + Matrix B =\n");
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("%.1f\t", result[i * 3 + j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
 }
