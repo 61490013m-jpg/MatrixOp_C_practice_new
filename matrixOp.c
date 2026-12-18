@@ -102,7 +102,24 @@ void MatrixAdjoint3x3(float* matrixA, float* result) {
 }
 
 void MatrixPseudoInverse3x3(float* matrixA, float* result) {
-    // Implementation for 3x3 pseudo-inverse
+    // 3x3 偽反矩陣（本練習採簡化版，重用 Det3x3 → Adj3x3 → Inv 鏈）：
+    // - 非奇異矩陣 (det != 0)：PInv = Inv = (1/det) * Adj，
+    //   此時偽反矩陣與反矩陣相同。
+    // - 奇異矩陣 (det == 0)：不存在反矩陣；完整的 Moore-Penrose
+    //   偽反矩陣需借助 SVD 或最小平方（法方程）求解，超出本練習範圍，
+    //   因此印出警告並將結果填 0。
+    float det;
+    MatrixDet3x3(matrixA, &det);
+
+    if (det == 0) {
+        printf("Warning: matrix is singular (det=0); full Moore-Penrose "
+               "pseudo-inverse requires SVD/least squares, result set to 0.\n");
+        for (int i = 0; i < 9; i++) result[i] = 0;
+        return;
+    }
+
+    // 非奇異：直接重用已完成的 Inv 鏈
+    MatrixInverse3x3(matrixA, result);
 }
 
 void MatrixInverse3x3(float* matrixA, float* result) {
@@ -196,6 +213,33 @@ int main(void) {
         }
         printf("\n");
     }
+
+    // ===== 測試 PInv(3x3)（非奇異時 PInv = Inv）=====
+    float pinv[9];
+    MatrixPseudoInverse3x3(mat3x3, pinv);
+    printf("PInv(3x3) =\n");
+    for (int r = 0; r < 3; r++) {
+        for (int c = 0; c < 3; c++) {
+            printf("%.4f\t", pinv[r * 3 + c]);
+        }
+        printf("\n");
+    }
+
+    // 驗證: A * PInv = I（重用矩陣乘法）
+    float pcheck[9];
+    MatrixMultiplication(mat3x3, pinv, pcheck, 3, 3, 3);
+    printf("A * PInv =\n");
+    for (int r = 0; r < 3; r++) {
+        for (int c = 0; c < 3; c++) {
+            printf("%.4f\t", pcheck[r * 3 + c]);
+        }
+        printf("\n");
+    }
+
+    // ===== 測試 PInv(3x3)（奇異矩陣：應印出警告）=====
+    float singular[9] = {1, 2, 3, 2, 4, 6, 1, 1, 1}; // 第一列 = 第二列 - ...，det = 0
+    float pinv_s[9];
+    MatrixPseudoInverse3x3(singular, pinv_s);
 
     return 0;
 }
